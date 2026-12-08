@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useStore, go } from '../store';
-import { Icon, Ring, StatusChip, Modal, CloseBtn, Stat, PageHead, Funnel, Empty } from '../ui';
+import { Icon, Ring, StatusChip, Modal, CloseBtn, Stat, PageHead, Funnel, Empty, Select } from '../ui';
 import { SKILLS, ORGS, DISCIPLINES, STATE_LABEL, computeMatch, inr, fmtDate } from '../data';
 
 const ORG = 'O1';
@@ -116,9 +116,9 @@ function CreatePosting({ onClose }) {
       <div className="modal-h"><div><div className="eyebrow">FR-13 · Create posting</div><h2>New internship or job</h2></div><CloseBtn onClick={onClose} /></div>
       <div className="grid g-2" style={{ gap: 14 }}>
         <div className="field" style={{ gridColumn: '1 / -1' }}><label>Title</label><input className="input" value={f.title} onChange={set('title')} placeholder="e.g. Panchakarma Therapy Intern" /></div>
-        <div className="field"><label>Type</label><select value={f.type} onChange={set('type')}><option>Internship</option><option>Job</option></select></div>
-        <div className="field"><label>Discipline</label><select value={f.discipline} onChange={set('discipline')}>{DISCIPLINES.map((d) => <option key={d}>{d}</option>)}</select></div>
-        <div className="field"><label>Mode</label><select value={f.mode} onChange={set('mode')}><option>On-site</option><option>Hybrid</option><option>Remote</option></select></div>
+        <div className="field"><label>Type</label><Select variant="field" value={f.type} onChange={(v) => setF({ ...f, type: v })} ariaLabel="Type" options={['Internship', 'Job']} /></div>
+        <div className="field"><label>Discipline</label><Select variant="field" value={f.discipline} onChange={(v) => setF({ ...f, discipline: v })} ariaLabel="Discipline" options={DISCIPLINES} /></div>
+        <div className="field"><label>Mode</label><Select variant="field" value={f.mode} onChange={(v) => setF({ ...f, mode: v })} ariaLabel="Mode" options={['On-site', 'Hybrid', 'Remote']} /></div>
         <div className="field"><label>{f.type === 'Job' ? 'Monthly CTC (₹)' : 'Monthly stipend (₹)'}</label><input className="input" type="number" value={f.stipend} onChange={set('stipend')} /></div>
         <div className="field"><label>Duration</label><input className="input" value={f.duration} onChange={set('duration')} /></div>
         <div className="field"><label>Seats</label><input className="input" type="number" value={f.seats} onChange={set('seats')} /></div>
@@ -132,9 +132,8 @@ function CreatePosting({ onClose }) {
       </div>
       {reqs.map((r, i) => (
         <div key={i} className="row" style={{ gap: 12, padding: '12px 14px', borderRadius: 14, background: 'var(--bg)', marginBottom: 8 }}>
-          <select className="select" style={{ flex: 1.4 }} value={r.skill} onChange={(e) => setReq(i, 'skill', e.target.value)}>
-            {Object.entries(SKILLS).map(([k, s]) => <option key={k} value={k}>{s.name}</option>)}
-          </select>
+          <div style={{ flex: 1.4, minWidth: 0 }}><Select variant="field" value={r.skill} onChange={(v) => setReq(i, 'skill', v)} ariaLabel="Skill"
+            options={Object.entries(SKILLS).map(([k, s]) => ({ value: k, label: s.name, sub: s.discipline }))} /></div>
           <div style={{ flex: 1 }}><div className="row between" style={{ fontSize: 12 }}><span className="muted">Min proficiency</span><b>{r.min}</b></div>
             <input className="range" type="range" min="20" max="95" value={r.min} onChange={(e) => setReq(i, 'min', e.target.value)} /></div>
           <div className="field" style={{ width: 80 }}><input className="input" style={{ height: 36 }} type="number" step="0.05" min="0" max="1" value={r.weight} onChange={(e) => setReq(i, 'weight', e.target.value)} aria-label="Weight" /></div>
@@ -181,7 +180,7 @@ export function Candidates({ param }) {
   return (
     <>
       <PageHead eyebrow="Matching & recommendation" title="Matched candidates" sub="Ranked by Match = 0.6·SkillFit + 0.15·AcademicFit + 0.15·LocationPref + 0.10·Availability">
-        <select className="select" style={{ height: 40 }} value={pid} onChange={(e) => setPid(e.target.value)}>{live.map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}</select>
+        <Select value={pid} onChange={setPid} ariaLabel="Posting" style={{ height: 40, minWidth: 260 }} options={live.map((x) => ({ value: x.id, label: x.title, sub: `${x.type} · ${x.discipline}` }))} />
       </PageHead>
 
       <div className="stack">

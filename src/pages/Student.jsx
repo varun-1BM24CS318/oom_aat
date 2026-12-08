@@ -1,6 +1,7 @@
+import { Mandala } from '../fx';
 import { useEffect, useMemo, useState } from 'react';
 import { useStore, go } from '../store';
-import { Icon, Ring, Meter, StatusChip, Modal, Drawer, CloseBtn, Stat, PageHead, Empty } from '../ui';
+import { Icon, Ring, Meter, StatusChip, Modal, Drawer, CloseBtn, Stat, PageHead, Empty, Select } from '../ui';
 import { SKILLS, ORGS, FLOW, STATE_LABEL, TERMINAL_BAD, DISCIPLINES, computeMatch, inr, fmtDate } from '../data';
 import { CertificateView } from './Verify';
 
@@ -175,13 +176,14 @@ export function Skills() {
         </div>
 
         <div className="stack" style={{ gap: 20 }}>
-          <div className="card" style={{ background: 'linear-gradient(160deg, #2E5A47, #1F3F31)', color: '#fff', border: 0 }}>
+          <div className="card id-card" data-tilt="8">
+            <span className="glow"><Mandala seed={5} size={220} spin /></span>
             <div className="row between">
               <span className="eyebrow" style={{ color: 'rgba(255,255,255,.6)' }}>Skill Profile Card</span>
               <Icon n="leaf" s={18} />
             </div>
             <div className="row" style={{ marginTop: 22, gap: 16 }}>
-              <span className="avatar lg" style={{ background: 'rgba(255,255,255,.12)', color: '#fff' }}>{me.initials}</span>
+              <span className="avatar lg" style={{ background: 'conic-gradient(from 120deg, #F4B942, #F49AC1, #9DB7FF, #6FD6A0, #F4B942)', color: '#1a1205', border: 0 }}>{me.initials}</span>
               <div>
                 <div className="serif" style={{ fontSize: 22 }}>{me.name}</div>
                 <div style={{ opacity: .7, fontSize: 13 }}>{me.degree} · {me.year} · CGPA {me.cgpa}</div>
@@ -190,7 +192,7 @@ export function Skills() {
             </div>
             <div className="row wrap" style={{ gap: 6, marginTop: 20 }}>
               {['e-KYC verified', 'DigiLocker linked', 'TPO approved'].map((t) => (
-                <span key={t} className="chip" style={{ background: 'rgba(255,255,255,.12)', color: '#fff' }}><Icon n="check" s={12} w={2.4} />{t}</span>
+                <span key={t} className="chip" style={{ background: 'rgba(255,255,255,.1)', color: '#fff', borderColor: 'rgba(255,255,255,.15)' }}><Icon n="check" s={12} w={2.4} />{t}</span>
               ))}
             </div>
             <div className="divider" style={{ background: 'rgba(255,255,255,.12)' }} />
@@ -243,7 +245,7 @@ function DeclareModal({ onClose, me, onSave }) {
       <div className="modal-h"><div><div className="eyebrow">Self-declaration</div><h2>Declare a skill</h2></div><CloseBtn onClick={onClose} /></div>
       <div className="stack" style={{ gap: 16 }}>
         <div className="field"><label>Skill from taxonomy</label>
-          <select value={k} onChange={(e) => setK(e.target.value)}>{avail.map((x) => <option key={x} value={x}>{SKILLS[x].name} — {SKILLS[x].discipline}</option>)}</select>
+          <Select variant="field" value={k} onChange={setK} ariaLabel="Skill" options={avail.map((x) => ({ value: x, label: SKILLS[x].name, sub: SKILLS[x].discipline }))} />
         </div>
         <div className="field"><label>Evidence (certificate, case log or video)</label>
           <label className="input row" style={{ cursor: 'pointer', color: 'var(--muted)', height: 70, justifyContent: 'center', borderStyle: 'dashed' }}>
@@ -381,12 +383,8 @@ export function Opportunities({ param }) {
           <Icon n="search" s={15} /><input placeholder="Search title, skill, city…" value={q} onChange={(e) => setQ(e.target.value)} />
         </label>
         <div className="seg">{['All', 'Internship', 'Job'].map((t) => <button key={t} className={type === t ? 'on' : ''} onClick={() => setType(t)}>{t}</button>)}</div>
-        <select className="select" value={disc} onChange={(e) => setDisc(e.target.value)} aria-label="Discipline">
-          <option value="All">All disciplines</option>{DISCIPLINES.map((d) => <option key={d}>{d}</option>)}
-        </select>
-        <select className="select" value={mode} onChange={(e) => setMode(e.target.value)} aria-label="Mode">
-          <option value="All">Any mode</option><option>On-site</option><option>Hybrid</option><option>Remote</option>
-        </select>
+        <Select value={disc} onChange={setDisc} ariaLabel="Discipline" style={{ minWidth: 180 }} options={[{ value: 'All', label: 'All disciplines' }, ...DISCIPLINES]} />
+        <Select value={mode} onChange={setMode} ariaLabel="Mode" style={{ minWidth: 140 }} options={[{ value: 'All', label: 'Any mode' }, 'On-site', 'Hybrid', 'Remote']} />
         <label className="check" style={{ marginLeft: 6 }}><input type="checkbox" checked={eligibleOnly} onChange={(e) => setEligibleOnly(e.target.checked)} />Eligible only</label>
       </div>
       <div className="stack">

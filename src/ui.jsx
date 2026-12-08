@@ -1,55 +1,24 @@
+import { ArrowLeft, ArrowRight, ArrowUpRight, Award, BadgeCheck, BellRing, BookOpenText, BriefcaseBusiness, Building2, CalendarDays, ChartNoAxesCombined, Check, ChevronDown, Circle, Clock3, Crosshair, Download, FileText, Flag, Globe, GraduationCap, HandHeart, IndianRupee, Landmark, Layers3, LayoutDashboard, Leaf, LockKeyhole, LogOut, MapPin, Orbit, PenLine, Plus, QrCode, Route, ScanLine, Search, ShieldCheck, SlidersHorizontal, Sparkles, Stamp, TriangleAlert, Undo2, Upload, UsersRound, Video, X, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useStore } from './store';
 import { STATE_LABEL, TERMINAL_BAD, qrPattern } from './data';
 
-/* ---------------- Icons (stroke, 24 grid) ---------------- */
-const P = {
-  leaf: 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z M2 21c0-3 1.85-5.36 5.08-6',
-  home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
-  user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
-  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
-  spark: 'M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z',
-  brief: 'M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16 M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z',
-  search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.3-4.3',
-  file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h5',
-  book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
-  award: 'M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M8.2 13.9 7 23l5-3 5 3-1.2-9.1',
-  bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9 M10.3 21a1.94 1.94 0 0 0 3.4 0',
-  check: 'M20 6 9 17l-5-5',
-  x: 'M18 6 6 18 M6 6l12 12',
-  plus: 'M12 5v14 M5 12h14',
-  arrow: 'M5 12h14 M12 5l7 7-7 7',
-  back: 'M19 12H5 M12 19l-7-7 7-7',
-  pin: 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
-  rupee: 'M6 3h12 M6 8h12 M6 13l8.5 8 M6 13h3 M9 13c6.67 0 6.67-10 0-10',
-  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 6v6l4 2',
-  cal: 'M8 2v4 M16 2v4 M3 10h18 M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
-  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 12l2 2 4-4',
-  chart: 'M3 3v18h18 M7 16v-5 M12 16V8 M17 16v-9',
-  building: 'M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2 M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2 M10 6h4 M10 10h4 M10 14h4 M10 18h4',
-  layers: 'M12 2 2 7l10 5 10-5z M2 17l10 5 10-5 M2 12l10 5 10-5',
-  flag: 'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z M4 22v-7',
-  logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9',
-  thumb: 'M7 10v12 M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88z',
-  upload: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M17 8l-5-5-5 5 M12 3v12',
-  download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3',
-  qr: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h-3z M20 14v.01 M14 20h.01 M17 17h4v4h-4',
-  video: 'M23 7l-7 5 7 5z M14 5H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z',
-  target: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
-  alert: 'M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z M12 9v4 M12 17h.01',
-  lock: 'M5 11h14v11H5z M7 11V7a5 5 0 0 1 10 0v4',
-  globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M2 12h20 M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z',
-  edit: 'M12 20h9 M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z',
-  filter: 'M22 3H2l8 9.46V19l4 2v-8.54z',
-  undo: 'M3 7v6h6 M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13',
+/* ---------------- Icons (lucide-react, mapped to short names) ---------------- */
+const L = { ArrowLeft, ArrowRight, ArrowUpRight, Award, BadgeCheck, BellRing, BookOpenText, BriefcaseBusiness, Building2, CalendarDays, ChartNoAxesCombined, Check, Circle, Clock3, Crosshair, Download, FileText, Flag, Globe, GraduationCap, HandHeart, IndianRupee, Landmark, Layers3, LayoutDashboard, Leaf, LockKeyhole, LogOut, MapPin, Orbit, PenLine, Plus, QrCode, Route, ScanLine, Search, ShieldCheck, SlidersHorizontal, Sparkles, Stamp, TriangleAlert, Undo2, Upload, UsersRound, Video, X, Zap };
+const MAP = {
+  leaf: 'Leaf', home: 'LayoutDashboard', user: 'GraduationCap', users: 'UsersRound', spark: 'Sparkles',
+  brief: 'BriefcaseBusiness', search: 'Search', file: 'FileText', book: 'BookOpenText', award: 'Award',
+  bell: 'BellRing', check: 'Check', x: 'X', plus: 'Plus', arrow: 'ArrowRight', back: 'ArrowLeft', pin: 'MapPin',
+  rupee: 'IndianRupee', clock: 'Clock3', cal: 'CalendarDays', shield: 'ShieldCheck', chart: 'ChartNoAxesCombined',
+  building: 'Building2', layers: 'Layers3', flag: 'Flag', logout: 'LogOut', thumb: 'HandHeart', upload: 'Upload',
+  download: 'Download', qr: 'QrCode', video: 'Video', target: 'Crosshair', alert: 'TriangleAlert', lock: 'LockKeyhole',
+  globe: 'Globe', edit: 'PenLine', filter: 'SlidersHorizontal', undo: 'Undo2', landmark: 'Landmark', stamp: 'Stamp',
+  orbit: 'Orbit', route: 'Route', badge: 'BadgeCheck', scan: 'ScanLine', up: 'ArrowUpRight', zap: 'Zap',
 };
 export function Icon({ n, s = 18, w = 1.7, style }) {
-  return (
-    <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" style={style} aria-hidden="true">
-      <path d={P[n]} />
-    </svg>
-  );
+  const C = L[MAP[n] || n] || L.Circle;
+  return <C size={s} strokeWidth={w} style={style} aria-hidden="true" />;
 }
 
 /* ---------------- Primitives ---------------- */
@@ -202,16 +171,16 @@ export function LineChart({ data, height = 220 }) {
   return (
     <div ref={ref} style={{ position: 'relative' }} onMouseMove={onMove} onMouseLeave={() => setHi(null)}>
       <svg width={w} height={height} style={{ display: 'block' }} role="img" aria-label="Monthly verified postings, January to December 2026">
-        <defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#2E5A47" stopOpacity=".16" /><stop offset="1" stopColor="#2E5A47" stopOpacity="0" /></linearGradient></defs>
+        <defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#6FD6A0" stopOpacity=".28" /><stop offset="1" stopColor="#6FD6A0" stopOpacity="0" /></linearGradient></defs>
         {ticks.map((t) => <g key={t}><line x1={pad.l} x2={w - pad.r} y1={y(t)} y2={y(t)} stroke="var(--line-2)" /><text x={pad.l - 10} y={y(t) + 4} textAnchor="end" fontSize="11" fill="var(--muted)">{t >= 1000 ? t / 1000 + 'k' : t}</text></g>)}
         {data.map((d, i) => <text key={d.m} x={x(i)} y={height - 8} textAnchor="middle" fontSize="11" fill="var(--muted)">{d.m}</text>)}
         <path d={area} fill="url(#lg)" />
-        <path d={path} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinejoin="round" />
+        <path d={path} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinejoin="round" style={{ filter: 'drop-shadow(0 0 6px rgba(111,214,160,.6))' }} />
         {hi !== null && <>
           <line x1={x(hi)} x2={x(hi)} y1={pad.t} y2={y(0)} stroke="var(--ink)" strokeOpacity=".25" strokeDasharray="3 3" />
-          <circle cx={x(hi)} cy={y(data[hi].v)} r="5" fill="var(--accent)" stroke="#fff" strokeWidth="2" />
+          <circle cx={x(hi)} cy={y(data[hi].v)} r="5" fill="var(--accent)" stroke="var(--bg)" strokeWidth="2" />
         </>}
-        <circle cx={x(data.length - 1)} cy={y(data[data.length - 1].v)} r="4" fill="var(--accent)" stroke="#fff" strokeWidth="2" />
+        <circle cx={x(data.length - 1)} cy={y(data[data.length - 1].v)} r="4" fill="var(--accent)" stroke="var(--bg)" strokeWidth="2" />
       </svg>
       {hi !== null && (
         <div className="chart-tip on" style={{ position: 'absolute', left: x(hi), top: y(data[hi].v), transform: 'translate(-50%, calc(-100% - 14px))' }}>
@@ -222,8 +191,8 @@ export function LineChart({ data, height = 220 }) {
   );
 }
 
-// Sequential single-hue ramp (light → dark green)
-const RAMP = ['#EEF3EF', '#D3E2D8', '#B1CBBB', '#8AB09A', '#5F8C75', '#3F7560', '#2E5A47'];
+// Sequential single-hue ramp for the dark surface (dim → bright mint)
+const RAMP = ['#12241B', '#173A2A', '#1D5239', '#246B49', '#2F875B', '#46A673', '#6FD6A0'];
 export function Heatmap({ cols, rows }) {
   const [tipEl, on, off] = useTip();
   const color = (v) => RAMP[Math.min(RAMP.length - 1, Math.floor((v / 100) * RAMP.length))];
@@ -249,7 +218,7 @@ function FragmentRow({ r, cols, color, on, off }) {
     <>
       <div className="hl">{r.d}</div>
       {r.v.map((v, i) => (
-        <div key={i} className="hc" style={{ background: color(v), color: v > 55 ? '#fff' : 'var(--ink-2)' }}
+        <div key={i} className="hc" style={{ background: color(v), color: v > 70 ? '#04130B' : 'var(--ink)' }}
           onMouseMove={(e) => on(e, `<b>${r.d}</b> · ${cols[i]}<br/>Gap index ${v}`)} onMouseLeave={off}>{v}</div>
       ))}
     </>
@@ -272,5 +241,81 @@ export function Funnel({ data }) {
       ))}
       {tipEl}
     </div>
+  );
+}
+
+/* ---------------- Custom dropdown ----------------
+   options: array of strings or { value, label, sub }
+   onChange receives the new value directly. */
+export function Select({ value, onChange, options, ariaLabel, variant = 'pill', style, searchable, placeholder = 'Select…' }) {
+  const opts = options.map((o) => (typeof o === 'string' ? { value: o, label: o } : o));
+  const cur = opts.find((o) => String(o.value) === String(value));
+  const [open, setOpen] = useState(false);
+  const [hi, setHi] = useState(0);
+  const [q, setQ] = useState('');
+  const [pos, setPos] = useState(null);
+  const btn = useRef(null), panel = useRef(null), list = useRef(null);
+  const canSearch = searchable ?? opts.length > 8;
+  const shown = q ? opts.filter((o) => (o.label + ' ' + (o.sub || '')).toLowerCase().includes(q.toLowerCase())) : opts;
+
+  const place = () => {
+    const r = btn.current.getBoundingClientRect();
+    const h = Math.min(340, shown.length * 44 + (canSearch ? 56 : 0) + 12);
+    const up = r.bottom + h + 12 > innerHeight && r.top > h + 12;
+    setPos({ left: Math.min(r.left, innerWidth - Math.max(r.width, 220) - 8), width: Math.max(r.width, 220), top: up ? r.top - h - 8 : r.bottom + 8, up });
+  };
+  const openIt = () => { setQ(''); setHi(Math.max(0, opts.indexOf(cur))); place(); setOpen(true); };
+  const pick = (o) => { onChange(o.value); setOpen(false); btn.current?.focus(); };
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const out = (e) => { if (!panel.current?.contains(e.target) && !btn.current?.contains(e.target)) setOpen(false); };
+    const re = () => place();
+    document.addEventListener('mousedown', out);
+    window.addEventListener('resize', re);
+    window.addEventListener('scroll', re, true);
+    return () => { document.removeEventListener('mousedown', out); window.removeEventListener('resize', re); window.removeEventListener('scroll', re, true); };
+  }, [open, q]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => { list.current?.children[hi]?.scrollIntoView({ block: 'nearest' }); }, [hi, open]);
+
+  const key = (e) => {
+    if (!open) { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); openIt(); } return; }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setOpen(false); btn.current?.focus(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); setHi((h) => Math.min(shown.length - 1, h + 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setHi((h) => Math.max(0, h - 1)); }
+    else if (e.key === 'Enter') { e.preventDefault(); shown[hi] && pick(shown[hi]); }
+    else if (e.key === 'Tab') setOpen(false);
+  };
+
+  return (
+    <>
+      <button type="button" ref={btn} className={`dd dd-${variant} ${open ? 'open' : ''}`} style={style}
+        aria-haspopup="listbox" aria-expanded={open} aria-label={ariaLabel} onClick={() => (open ? setOpen(false) : openIt())} onKeyDown={key}>
+        <span className="dd-val">{cur ? cur.label : <span className="faint">{placeholder}</span>}</span>
+        <ChevronDown size={16} className="dd-chev" />
+      </button>
+      {open && pos && createPortal(
+        <div ref={panel} className={`dd-panel ${pos.up ? 'up' : ''}`} style={{ left: pos.left, top: pos.top, width: pos.width }} onKeyDown={key}>
+          {canSearch && (
+            <label className="dd-search"><Search size={15} />
+              <input autoFocus placeholder="Search…" value={q} onChange={(e) => { setQ(e.target.value); setHi(0); }} />
+            </label>
+          )}
+          <div className="dd-list" role="listbox" ref={list}>
+            {shown.map((o, i) => {
+              const sel = cur && o.value === cur.value;
+              return (
+                <div key={o.value} role="option" aria-selected={sel} className={`dd-opt ${sel ? 'sel' : ''} ${i === hi ? 'hi' : ''}`}
+                  onMouseEnter={() => setHi(i)} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(o)}>
+                  <span className="dd-txt">{o.label}{o.sub && <small>{o.sub}</small>}</span>
+                  {sel && <Check size={15} strokeWidth={2.4} />}
+                </div>
+              );
+            })}
+            {!shown.length && <div className="dd-empty">No matches</div>}
+          </div>
+        </div>, document.body)}
+    </>
   );
 }

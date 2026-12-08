@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '../store';
-import { Icon, StatusChip, Stat, PageHead, HBars, LineChart, Heatmap, Empty, Modal, CloseBtn } from '../ui';
+import { Icon, StatusChip, Stat, PageHead, HBars, LineChart, Heatmap, Empty, Modal, CloseBtn, Select } from '../ui';
 import { SKILLS, ORGS, DISCIPLINES, STATE_EMPLOYABILITY, DEMAND_TREND, HEAT_COLS, HEAT_ROWS, inr } from '../data';
 
 export function Analytics() {
@@ -8,9 +8,8 @@ export function Analytics() {
   return (
     <>
       <PageHead eyebrow="Ministry of Ayush · National dashboard" title="Employability at a glance" sub="Live data from 1,186 institutions and 2,341 verified organizations.">
-        <select className="select" style={{ height: 40 }} value={disc} onChange={(e) => setDisc(e.target.value)} aria-label="Discipline filter">
-          <option value="All">All disciplines</option>{DISCIPLINES.map((d) => <option key={d}>{d}</option>)}
-        </select>
+        <Select value={disc} onChange={setDisc} ariaLabel="Discipline filter" style={{ height: 40, minWidth: 190 }}
+          options={[{ value: 'All', label: 'All disciplines' }, ...DISCIPLINES]} />
         <button className="btn btn-ghost" onClick={() => window.print()}><Icon n="download" s={16} /> Export PDF</button>
       </PageHead>
       <div className="grid g-4" style={{ marginBottom: 20 }}>
@@ -67,7 +66,7 @@ export function Organizations() {
           {orgQueue.map((o) => {
             const risky = Object.values(o.checks).includes(false);
             return (
-              <div key={o.id} className="card" style={risky ? { borderColor: '#EBC9C2' } : {}}>
+              <div key={o.id} className="card" style={risky ? { borderColor: 'rgba(255,132,115,.4)' } : {}}>
                 <div className="row between" style={{ alignItems: 'flex-start' }}>
                   <div className="row"><span className="org-logo">{o.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
                     <div><b style={{ fontSize: 15.5 }}>{o.name}</b><div className="muted" style={{ fontSize: 12.5 }}>{o.type} · {o.city}</div></div></div>
@@ -180,7 +179,7 @@ export function Taxonomy() {
           <div className="modal-h"><div><div className="eyebrow">Taxonomy</div><h2>Add a skill</h2></div><CloseBtn onClick={() => setAdding(false)} /></div>
           <div className="stack" style={{ gap: 14 }}>
             <div className="field"><label>Skill name</label><input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="e.g. Kshara Sutra Therapy" /></div>
-            <div className="field"><label>Discipline</label><select value={f.discipline} onChange={(e) => setF({ ...f, discipline: e.target.value })}>{[...DISCIPLINES, 'Cross-discipline'].map((d) => <option key={d}>{d}</option>)}</select></div>
+            <div className="field"><label>Discipline</label><Select variant="field" value={f.discipline} onChange={(v) => setF({ ...f, discipline: v })} ariaLabel="Discipline" options={[...DISCIPLINES, 'Cross-discipline']} /></div>
             <div className="field"><label>Domain</label><input className="input" value={f.domain} onChange={(e) => setF({ ...f, domain: e.target.value })} placeholder="e.g. Shalya Tantra" /></div>
           </div>
           <div className="modal-f"><button className="btn btn-ghost" onClick={() => setAdding(false)}>Cancel</button>

@@ -90,9 +90,6 @@ export default function Shell({ role, page, children }) {
               onKeyDown={(e) => { if (e.key === 'Enter' && role === 'student') { sessionStorage.setItem('q', e.target.value); go('app/student/opportunities'); } }} />
           </label>
           <div className="top-actions">
-            <select className="lang" aria-label="Language" defaultValue="en" onChange={() => store.toast('Language preference saved (demo)', 'globe')}>
-              <option value="en">English</option><option>हिन्दी</option><option>ಕನ್ನಡ</option><option>தமிழ்</option><option>മലയാളം</option><option>বাংলা</option>
-            </select>
             <div ref={ref} style={{ position: 'relative' }}>
               <button className="icon-btn" aria-label="Notifications" onClick={() => setOpen(!open)}>
                 <Icon n="bell" s={18} />{unread > 0 && <span className="badge" />}

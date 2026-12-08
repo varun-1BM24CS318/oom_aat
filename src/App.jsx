@@ -1,5 +1,6 @@
 import { useHashRoute } from './store';
 import { Toasts } from './ui';
+import { PointerFX, Aurora } from './fx';
 import Landing from './Landing';
 import Shell, { MENUS } from './Shell';
 import Verify from './pages/Verify';
@@ -25,5 +26,5 @@ export default function App() {
     const Page = PAGES[role][page] || PAGES[role].dashboard;
     view = <Shell role={role} page={PAGES[role][page] ? page : 'dashboard'}><Page param={rest[0]} /></Shell>;
   }
-  return <>{view}<Toasts /></>;
+  return <><Aurora calm={root === 'app'} />{view}<Toasts /><PointerFX /></>;
 }

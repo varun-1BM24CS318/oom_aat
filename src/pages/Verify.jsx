@@ -51,12 +51,12 @@ export default function Verify({ initial }) {
       <div style={{ width: 'min(820px, 100%)' }}>
         <button className="btn btn-ghost btn-sm" onClick={() => go('')}><Icon n="back" s={14} /> Back to AyushSetu</button>
         <div style={{ textAlign: 'center', margin: '34px 0 28px' }}>
-          <div className="eyebrow">Public verification · FR-30</div>
-          <h1 style={{ fontSize: 46, fontWeight: 400, margin: '10px 0' }}>Verify a certificate</h1>
+          <span className="eyebrow-l"><Icon n="scan" s={14} /> Public verification · FR-30</span>
+          <h1 style={{ fontSize: 'clamp(48px, 7vw, 92px)', lineHeight: .95, letterSpacing: '-.03em', margin: '14px 0' }}>Is it <em>genuine?</em></h1>
           <p className="muted">Enter the certificate ID printed below the QR code.</p>
         </div>
         <form onSubmit={check} className="row" style={{ maxWidth: 560, margin: '0 auto', gap: 10 }}>
-          <label className="search" style={{ flex: 1, height: 50, width: 'auto' }}>
+          <label className="search" style={{ flex: 1, height: 54, width: 'auto' }}>
             <Icon n="qr" s={18} /><input placeholder="e.g. AYS-26-7F3K9Q" value={id} onChange={(e) => setId(e.target.value)} aria-label="Certificate ID" />
           </label>
           <button className="btn btn-primary btn-lg" disabled={checking}>{checking ? 'Checking…' : 'Verify'}</button>
@@ -68,7 +68,9 @@ export default function Verify({ initial }) {
         <div style={{ marginTop: 34 }}>
           {res === 'ok' && <>
             <div className="callout good" style={{ marginBottom: 18 }}><Icon n="shield" s={18} /><div><b>Authentic certificate.</b> The signature is valid and the record matches the AyushSetu registry.</div></div>
-            <CertificateView id={key} c={certs[key]} />
+            <div className="holo-wrap"><div className="holo" data-tilt="8" data-cursor="stamp">
+              <CertificateView id={key} c={certs[key]} /><span className="holo-foil" /><span className="holo-glare" />
+            </div></div>
           </>}
           {res === 'bad' && <div className="callout bad"><Icon n="alert" s={18} /><div><b>No matching certificate found.</b> The certificate may be forged or the ID mistyped. You can report it to the Ministry from the grievance desk.</div></div>}
         </div>
