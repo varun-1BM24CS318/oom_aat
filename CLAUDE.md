@@ -1,0 +1,3 @@
+# CLAUDE.md
+
+- Never add `Co-Authored-By` or `Claude-Session` trailers to commit messages in this repository.
